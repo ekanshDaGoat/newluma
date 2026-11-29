@@ -87,7 +87,7 @@ export default function AboutPage() {
                     </div>
                     <div>
                       <p className="font-bold text-white">2025</p>
-                      <p className="text-sm text-white/70">Scaled to 126+ competitors per event</p>
+                      <p className="text-sm text-white/70">Scaled to 124+ competitors per event</p>
                     </div>
                   </div>
 
@@ -97,7 +97,7 @@ export default function AboutPage() {
                     </div>
                     <div>
                       <p className="font-bold text-white">2026 & Beyond</p>
-                      <p className="text-sm text-white/70">757 in summer + internship program</p>
+                      <p className="text-sm text-white/70">751 in summer + internship program</p>
                     </div>
                   </div>
                 </div>

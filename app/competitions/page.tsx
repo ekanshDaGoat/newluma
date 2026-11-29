@@ -51,13 +51,13 @@ export default function CompetitionsPage() {
             <div className="card group space-y-8 p-10 transition-all duration-300 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)] hover:scale-[1.02]">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                    Now Open
+                    Latest Competition
                   </p>
                   <h3 className="mt-3 text-3xl font-black text-white">
                     LUMA Pitch Competition
                   </h3>
                   <p className="mt-2 text-base text-white/80">
-                    Submissions close October 15, 2026
+                    October 2026 · 889 participants
                   </p>
                 </div>
 
@@ -82,7 +82,7 @@ export default function CompetitionsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-bold text-ink transition-all hover:gap-3 hover:px-7"
                 >
-                  Join Now
+                  View on Devpost
                   <span>→</span>
                 </a>
             </div>
