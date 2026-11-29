@@ -24,13 +24,14 @@ export interface Competition {
   prizes: string;
   format: string;
   theme: string;
-  url: string;
+  // Omitted for competitions that were not hosted on Devpost.
+  url?: string;
 }
 
 // Reverse chronological. Source: devpost.com — each competition's own page.
 export const competitions: Competition[] = [
   {
-    name: "LUMA Pitch Competition October 2026",
+    name: "LUMA Pitch Competition – October 2026",
     date: "August 16 – October 15, 2026",
     participants: "889 participants",
     prizes: "$275 in cash prizes",
@@ -39,7 +40,7 @@ export const competitions: Competition[] = [
     url: "https://next-founders.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition September 2026",
+    name: "LUMA Pitch Competition – September 2026",
     date: "September 20–28, 2026",
     participants: "222 participants",
     prizes: "Sponsor subscriptions for every participant",
@@ -48,7 +49,7 @@ export const competitions: Competition[] = [
     url: "https://luma-hackathon-fall.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition July 2026",
+    name: "LUMA Pitch Competition – July 2026",
     date: "July 3–10, 2026",
     participants: "751 participants",
     prizes: "$[INSERT]+ in prizes",
@@ -57,7 +58,7 @@ export const competitions: Competition[] = [
     url: "https://luma-hackathon-500.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition May 2026",
+    name: "LUMA Pitch Competition – May 2026",
     date: "April 4 – May 2, 2026",
     participants: "390 participants",
     prizes: "$[INSERT]+ in prizes",
@@ -66,7 +67,7 @@ export const competitions: Competition[] = [
     url: "https://luma.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition December 2025",
+    name: "LUMA Pitch Competition – December 2025",
     date: "October 18 – December 1, 2025",
     participants: "206 participants",
     prizes: "$[INSERT]+ in prizes",
@@ -75,7 +76,7 @@ export const competitions: Competition[] = [
     url: "https://lumastartathon.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition October 2025",
+    name: "LUMA Pitch Competition – October 2025",
     date: "September 19 – October 6, 2025",
     participants: "124 participants",
     prizes: "$[INSERT]+ in prizes",
@@ -84,22 +85,20 @@ export const competitions: Competition[] = [
     url: "https://luma-startathon.devpost.com/",
   },
   {
-    name: "LUMA Pitch Competition December 2024",
+    name: "LUMA Pitch Competition – December 2024",
     date: "November – December 2024",
     participants: "63 participants",
     prizes: "$[INSERT]+ in prizes",
     format: "Virtual startup pitch competition",
     theme: "Build a business idea that makes a difference in your community",
-    url: "[INSERT URL]",
   },
   {
-    name: "LUMA Pitch Competition July 2024",
+    name: "LUMA Pitch Competition – July 2024",
     date: "May – July 2024",
     participants: "42 participants",
     prizes: "$[INSERT]+ in prizes",
     format: "Virtual startup pitch competition",
     theme: "Create a business solving a problem you're passionate about",
-    url: "[INSERT URL]",
   },
 ];
 

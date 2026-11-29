@@ -3,11 +3,7 @@ import Reveal from "@/components/Reveal";
 import MockWindow from "@/components/MockWindow";
 import TypedLines from "@/components/TypedLines";
 import FloatBadge from "@/components/FloatBadge";
-import {
-  competitions,
-  judgingCriteria,
-  LATEST_COMPETITION_URL,
-} from "@/lib/data";
+import { competitions, judgingCriteria } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Competitions — LUMA",
@@ -51,14 +47,11 @@ export default function CompetitionsPage() {
             <div className="card group space-y-8 p-10 transition-all duration-300 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)] hover:scale-[1.02]">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                    Latest Competition
+                    Next competition coming soon
                   </p>
                   <h3 className="mt-3 text-3xl font-black text-white">
                     LUMA Pitch Competition
                   </h3>
-                  <p className="mt-2 text-base text-white/80">
-                    October 2026 · 889 participants
-                  </p>
                 </div>
 
                 <div className="space-y-3 border-t border-white/8 pt-6">
@@ -77,13 +70,11 @@ export default function CompetitionsPage() {
                 </div>
 
                 <a
-                  href={LATEST_COMPETITION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#past-competitions"
                   className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-bold text-ink transition-all hover:gap-3 hover:px-7"
                 >
-                  View on Devpost
-                  <span>→</span>
+                  View past competitions
+                  <span>↓</span>
                 </a>
             </div>
           </Reveal>
@@ -113,29 +104,26 @@ export default function CompetitionsPage() {
       </section>
 
       {/* ---------- Past competitions ---------- */}
-      <section className="border-y border-white/5 bg-panel">
+      <section
+        id="past-competitions"
+        className="scroll-mt-16 border-y border-white/5 bg-panel"
+      >
         <div className="mx-auto max-w-6xl px-5 py-24">
           <Reveal>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               All competitions
             </h2>
             <p className="mt-3 max-w-xl text-body">
-              Every LUMA competition is hosted on Devpost — the full history is
-              public.
+              LUMA competitions from 2025 onward are hosted on Devpost.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {competitions.map((c, i) => (
-              <Reveal key={c.name} delay={i * 0.08}>
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="card block h-full p-8"
-                >
+            {competitions.map((c, i) => {
+              const body = (
+                <>
                   <div className="flex items-start justify-between gap-4">
                     <h3 className="text-xl font-bold">{c.name}</h3>
-                    <span className="shrink-0 text-white/40">↗</span>
+                    {c.url && <span className="shrink-0 text-white/40">↗</span>}
                   </div>
                   <p className="mt-1 text-sm text-body">{c.date}</p>
                   <dl className="mt-5 space-y-3 text-sm">
@@ -148,9 +136,25 @@ export default function CompetitionsPage() {
                       <dd className="text-body">{c.theme}</dd>
                     </div>
                   </dl>
-                </a>
-              </Reveal>
-            ))}
+                </>
+              );
+              return (
+                <Reveal key={c.name} delay={i * 0.08}>
+                  {c.url ? (
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card block h-full p-8"
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className="card h-full p-8">{body}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -190,14 +194,6 @@ export default function CompetitionsPage() {
             <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
               Ready to compete?
             </h2>
-            <a
-              href={LATEST_COMPETITION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary mt-8 w-full sm:w-auto"
-            >
-              Join the Latest Competition
-            </a>
           </Reveal>
         </div>
       </section>

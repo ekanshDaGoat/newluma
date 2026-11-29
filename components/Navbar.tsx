@@ -17,6 +17,8 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Submissions are closed, so the competitions page shows no sign-up CTA.
+  const showCompeteCta = pathname !== "/competitions";
 
   useEffect(() => {
     setOpen(false);
@@ -41,14 +43,16 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <a
-            href={LATEST_COMPETITION_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary !min-h-0 !px-5 !py-2 text-sm"
-          >
-            Compete Now
-          </a>
+          {showCompeteCta && (
+            <a
+              href={LATEST_COMPETITION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary !min-h-0 !px-5 !py-2 text-sm"
+            >
+              Compete Now
+            </a>
+          )}
         </div>
 
         {/* Hamburger */}
@@ -95,14 +99,16 @@ export default function Navbar() {
                   {l.label}
                 </Link>
               ))}
-              <a
-                href={LATEST_COMPETITION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-3 w-full"
-              >
-                Compete Now
-              </a>
+              {showCompeteCta && (
+                <a
+                  href={LATEST_COMPETITION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-3 w-full"
+                >
+                  Compete Now
+                </a>
+              )}
             </div>
           </motion.div>
         )}
